@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouma Roots – Partenariats & Informations</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .card-shadow { box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+        .btn-primary { background-color: #004d40; border-color: #004d40; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #00382e; }
+        .lang-btn-active { background-color: #004d40; color: #fff; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-xl bg-white rounded-xl card-shadow overflow-hidden">
+        <header class="bg-gray-100 p-6 text-center border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h1 id="title" class="text-3xl font-bold text-gray-800">
+                    Partenariats & Informations
+                </h1>
+                <div class="space-x-2 text-sm">
+                    <button type="button" id="btn-fr" data-lang="fr"
+                            class="px-3 py-1 rounded-full border border-gray-300 lang-btn-active">
+                        FR
+                    </button>
+                    <button type="button" id="btn-en" data-lang="en"
+                            class="px-3 py-1 rounded-full border border-gray-300">
+                        EN
+                    </button>
+                </div>
+            </div>
+            <p id="subtitle" class="mt-2 text-gray-600">
+                Vous souhaitez soutenir Bouma Roots, proposer un partenariat ou obtenir plus d’informations ?
+                Merci de remplir le formulaire ci-dessous. Nous reviendrons vers vous dans les meilleurs délais.
+            </p>
+        </header>
+        
+        <div class="p-8">
+            <!-- FORMULAIRE BOUMA ROOTS -->
+            <form id="contactForm" action="https://formspree.io/f/xgvddykz" method="POST" class="space-y-6">
+                
+                <!-- langue UI (envoyée à Formspree) -->
+                <input type="hidden" name="ui_language" id="ui_language" value="fr">
+
+                <!-- Nom -->
+                <div>
+                    <label for="nom" id="label_nom" class="block text-sm font-medium text-gray-700">Nom</label>
+                    <input type="text" name="nom" id="nom" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150"
+                           placeholder="Votre nom de famille">
+                </div>
+
+                <!-- Prénom -->
+                <div>
+                    <label for="prenom" id="label_prenom" class="block text-sm font-medium text-gray-700">Prénom</label>
+                    <input type="text" name="prenom" id="prenom" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150"
+                           placeholder="Votre prénom">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" id="label_email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" name="_replyto" id="email" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150"
+                           placeholder="adresse@exemple.com">
+                </div>
+
+                <!-- Organisation -->
+                <div>
+                    <label for="organisation" id="label_organisation" class="block text-sm font-medium text-gray-700">
+                        Organisation (optionnel)
+                    </label>
+                    <input type="text" name="organisation" id="organisation"
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150"
+                           placeholder="Nom de l'entreprise, de l'institution ou du média">
+                </div>
+
+                <!-- Pays / Région -->
+                <div>
+                    <label for="pays" id="label_pays" class="block text-sm font-medium text-gray-700">Pays / Région</label>
+                    <input type="text" name="pays" id="pays"
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150"
+                           placeholder="Ex. Cameroun, France, Brésil, Diaspora Caraïbes…">
+                </div>
+
+                <!-- Type de profil -->
+                <div>
+                    <label for="type_profil" id="label_type_profil" class="block text-sm font-medium text-gray-700">
+                        Vous êtes
+                    </label>
+                    <select id="type_profil" name="type_profil" required
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150">
+                        <option value="" disabled selected>Sélectionnez votre profil</option>
+                        <option value="institution_publique">Institution publique / Organisation internationale</option>
+                        <option value="entreprise_privee">Entreprise privée / Startup / Fintech</option>
+                        <option value="ong_societe_civile">ONG / Société civile</option>
+                        <option value="universite_recherche">Université / Centre de recherche</option>
+                        <option value="media">Média / Journaliste</option>
+                        <option value="investisseur">Investisseur / Fonds / Family office</option>
+                        <option value="diaspora_leader">Diaspora / Leader d’opinion</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <!-- Objet de la demande -->
+                <div>
+                    <label for="objet" id="label_objet" class="block text-sm font-medium text-gray-700">
+                        L’objet de la demande
+                    </label>
+                    <select id="objet" name="objet" required
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150">
+                        <option value="" disabled selected>Sélectionnez un sujet</option>
+                        <option value="Partenariat institutionnel">Partenariat institutionnel</option>
+                        <option value="Lettre de soutien ICANN">Lettre de soutien ICANN / ASP 2026</option>
+                        <option value="Partenariat technique DNS/API">Partenariat technique (DNS / API / RSP)</option>
+                        <option value="Opportunite_investissement">Opportunité d’investissement</option>
+                        <option value="Couverture_media">Couverture média / interview</option>
+                        <option value="Information_generale">Information générale</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <!-- Langue de réponse -->
+                <div>
+                    <label for="langue" id="label_langue" class="block text-sm font-medium text-gray-700">
+                        Langue de réponse souhaitée
+                    </label>
+                    <select id="langue" name="langue"
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label for="message" id="label_message" class="block text-sm font-medium text-gray-700">
+                        Message
+                    </label>
+                    <textarea name="message" id="message" rows="4" required
+                              class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 transition duration-150"
+                              placeholder="Décrivez brièvement votre demande, vos attentes ou votre proposition…"></textarea>
+                </div>
+
+                <!-- Option : recevoir des infos ICANN -->
+                <div class="flex items-start">
+                    <input id="soutien" name="souhait_soutien" type="checkbox"
+                           class="h-4 w-4 mt-1 text-green-600 border-gray-300 rounded">
+                    <label for="soutien" id="label_soutien" class="ml-2 text-sm text-gray-600">
+                        Je souhaite recevoir des informations sur la candidature Bouma Roots au programme d’aide ASP et au processus ICANN 2026.
+                    </label>
+                </div>
+
+                <!-- Consentement -->
+                <div class="flex items-start">
+                    <input id="consent" name="consentement" type="checkbox" required
+                           class="h-4 w-4 mt-1 text-green-600 border-gray-300 rounded">
+                    <label for="consent" id="label_consent" class="ml-2 text-sm text-gray-600">
+                        J’accepte que mes informations soient utilisées pour traiter ma demande, conformément à la politique de confidentialité de Bouma Roots.
+                    </label>
+                </div>
+
+                <!-- Bouton -->
+                <div>
+                    <button type="submit" id="submitBtn"
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-lg text-sm font-medium text-white btn-primary hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Envoyer la demande
+                    </button>
+                </div>
+
+                <!-- Message de statut -->
+                <div id="statusMessage" class="hidden p-3 rounded-lg text-center" role="alert"></div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            fr: {
+                title: "Partenariats & Informations",
+                subtitle: "Vous souhaitez soutenir Bouma Roots, proposer un partenariat ou obtenir plus d’informations ? Merci de remplir le formulaire ci-dessous. Nous reviendrons vers vous dans les meilleurs délais.",
+                labels: {
+                    nom: "Nom",
+                    prenom: "Prénom",
+                    email: "Email",
+                    organisation: "Organisation (optionnel)",
+                    pays: "Pays / Région",
+                    type_profil: "Vous êtes",
+                    objet: "Objet de la demande",
+                    langue: "Langue de réponse souhaitée",
+                    message: "Message",
+                    soutien: "Je souhaite recevoir des informations sur la candidature Bouma Roots au programme d’aide ASP et au processus ICANN 2026.",
+                    consent: "J’accepte que mes informations soient utilisées pour traiter ma demande, conformément à la politique de confidentialité de Bouma Roots."
+                },
+                placeholders: {
+                    nom: "Votre nom de famille",
+                    prenom: "Votre prénom",
+                    email: "adresse@exemple.com",
+                    organisation: "Nom de l'entreprise, de l'institution ou du média",
+                    pays: "Ex. Cameroun, France, Brésil, Diaspora Caraïbes…",
+                    message: "Décrivez brièvement votre demande, vos attentes ou votre proposition…"
+                },
+                profileOptions: [
+                    "Sélectionnez votre profil",
+                    "Institution publique / Organisation internationale",
+                    "Entreprise privée / Startup / Fintech",
+                    "ONG / Société civile",
+                    "Université / Centre de recherche",
+                    "Média / Journaliste",
+                    "Investisseur / Fonds / Family office",
+                    "Diaspora / Leader d’opinion",
+                    "Autre"
+                ],
+                subjectOptions: [
+                    "Sélectionnez un sujet",
+                    "Partenariat institutionnel",
+                    "Lettre de soutien ICANN / ASP 2026",
+                    "Partenariat technique (DNS / API / RSP)",
+                    "Opportunité d’investissement",
+                    "Couverture média / interview",
+                    "Information générale",
+                    "Autre"
+                ],
+                submit: "Envoyer la demande",
+                statusSending: "Envoi en cours...",
+                statusSuccess: "Merci ! Votre demande a été envoyée avec succès. Nous vous répondrons prochainement.",
+                statusError: "Une erreur est survenue lors de l’envoi. Veuillez réessayer ou nous contacter directement par email."
+            },
+            en: {
+                title: "Partnerships & Information",
+                subtitle: "Would you like to support Bouma Roots, propose a partnership or request more information? Please fill in the form below. We will get back to you as soon as possible.",
+                labels: {
+                    nom: "Last name",
+                    prenom: "First name",
+                    email: "Email",
+                    organisation: "Organization (optional)",
+                    pays: "Country / Region",
+                    type_profil: "You are",
+                    objet: "Subject of your request",
+                    langue: "Preferred reply language",
+                    message: "Message",
+                    soutien: "I would like to receive information about Bouma Roots’ application to the ASP support program and the ICANN 2026 process.",
+                    consent: "I agree that my information may be used to process my request, in accordance with Bouma Roots’ privacy policy."
+                },
+                placeholders: {
+                    nom: "Your family name",
+                    prenom: "Your first name",
+                    email: "address@example.com",
+                    organisation: "Name of your company, institution or media",
+                    pays: "e.g. Cameroon, France, Brazil, Caribbean diaspora…",
+                    message: "Briefly describe your request, expectations or proposal…"
+                },
+                profileOptions: [
+                    "Select your profile",
+                    "Public institution / International organisation",
+                    "Private company / Startup / Fintech",
+                    "NGO / Civil society",
+                    "University / Research centre",
+                    "Media / Journalist",
+                    "Investor / Fund / Family office",
+                    "Diaspora / Opinion leader",
+                    "Other"
+                ],
+                subjectOptions: [
+                    "Select your subject",
+                    "Institutional partnership",
+                    "Support letter ICANN / ASP 2026",
+                    "Technical partnership (DNS / API / RSP)",
+                    "Investment opportunity",
+                    "Media coverage / interview",
+                    "General information",
+                    "Other"
+                ],
+                submit: "Submit request",
+                statusSending: "Sending...",
+                statusSuccess: "Thank you! Your request has been sent successfully. We will get back to you shortly.",
+                statusError: "An error occurred while sending. Please try again or contact us directly by email."
+            }
+        };
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            document.getElementById("ui_language").value = lang;
+            document.getElementById("title").innerText = t.title;
+            document.getElementById("subtitle").innerText = t.subtitle;
+
+            document.getElementById("label_nom").innerText = t.labels.nom;
+            document.getElementById("label_prenom").innerText = t.labels.prenom;
+            document.getElementById("label_email").innerText = t.labels.email;
+            document.getElementById("label_organisation").innerText = t.labels.organisation;
+            document.getElementById("label_pays").innerText = t.labels.pays;
+            document.getElementById("label_type_profil").innerText = t.labels.type_profil;
+            document.getElementById("label_objet").innerText = t.labels.objet;
+            document.getElementById("label_langue").innerText = t.labels.langue;
+            document.getElementById("label_message").innerText = t.labels.message;
+            document.getElementById("label_soutien").innerText = t.labels.soutien;
+            document.getElementById("label_consent").innerText = t.labels.consent;
+
+            document.getElementById("nom").placeholder = t.placeholders.nom;
+            document.getElementById("prenom").placeholder = t.placeholders.prenom;
+            document.getElementById("email").placeholder = t.placeholders.email;
+            document.getElementById("organisation").placeholder = t.placeholders.organisation;
+            document.getElementById("pays").placeholder = t.placeholders.pays;
+            document.getElementById("message").placeholder = t.placeholders.message;
+
+            // Options du select "type_profil"
+            const profilSelect = document.getElementById("type_profil");
+            const profilOptionsText = t.profileOptions;
+            for (let i = 0; i < profilSelect.options.length && i < profilOptionsText.length; i++) {
+                profilSelect.options[i].text = profilOptionsText[i];
+            }
+
+            // Options du select "objet"
+            const objetSelect = document.getElementById("objet");
+            const objetOptionsText = t.subjectOptions;
+            for (let i = 0; i < objetSelect.options.length && i < objetOptionsText.length; i++) {
+                objetSelect.options[i].text = objetOptionsText[i];
+            }
+
+            document.getElementById("submitBtn").innerText = t.submit;
+
+            const status = document.getElementById("statusMessage");
+            status.dataset.sending = t.statusSending;
+            status.dataset.success = t.statusSuccess;
+            status.dataset.error = t.statusError;
+
+            document.getElementById("btn-fr").classList.toggle("lang-btn-active", lang === "fr");
+            document.getElementById("btn-en").classList.toggle("lang-btn-active", lang === "en");
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const statusMessage = document.getElementById('statusMessage');
+
+            // init FR par défaut
+            setLanguage("fr");
+
+            document.getElementById("btn-fr").addEventListener("click", () => setLanguage("fr"));
+            document.getElementById("btn-en").addEventListener("click", () => setLanguage("en"));
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const data = new FormData(form);
+
+                statusMessage.className = "mt-2 p-3 rounded-lg text-center bg-gray-100 text-gray-700";
+                statusMessage.textContent = statusMessage.dataset.sending || "Envoi en cours...";
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (response.ok) {
+                        form.reset();
+                        statusMessage.className = "mt-2 p-3 rounded-lg text-center bg-green-100 text-green-800";
+                        statusMessage.textContent = statusMessage.dataset.success || "Merci ! Votre demande a été envoyée avec succès.";
+                    } else {
+                        throw new Error("Erreur réseau");
+                    }
+                } catch (error) {
+                    statusMessage.className = "mt-2 p-3 rounded-lg text-center bg-red-100 text-red-800";
+                    statusMessage.textContent = statusMessage.dataset.error || "Une erreur est survenue lors de l’envoi.";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
